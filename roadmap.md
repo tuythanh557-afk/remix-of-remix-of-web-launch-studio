@@ -11,3 +11,6 @@
 - [x] Thêm 15% được cứu khi đáp án cưỡng chế gây tử vong; vẫn phải phá án đúng để thắng.
 
 - [x] Kiểm thử luật cưỡng chế, chống đổi kết quả khi tải lại và thao tác trên màn chơi; 37 kiểm thử đạt, đã thử nhánh được cứu và tử vong trên điện thoại/máy tính, xóa hai lượt thử.
+
+- [x] Hoàn tất kiểm tra và lưu bộ phông nhúng: 28 tệp WOFF2 hợp lệ, đủ ba họ phông và tám tổ hợp kiểu chữ trên năm màn ở ba kích thước.
+- [x] Kiểm tra trang Vercel hiện tại: tám tổ hợp kiểu chữ tải thành công, không còn lỗi tài nguyên phông; trang chính không tràn trên điện thoại, máy tính bảng và máy tính.
