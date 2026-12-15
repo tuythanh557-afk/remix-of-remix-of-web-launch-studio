@@ -33,14 +33,12 @@ export function EndScreen({ result, onLeaderboard, onPlayAgain }: Props) {
                 result.win ? "text-ink" : "text-vermilion"
               }`}
             >
-              {result.win ? "THẮNG — HOÀN THÀNH GIẢI MÃ" : "THUA — BẠN ĐÃ CHỌN SAI"}
+              {result.win ? "THẮNG — HOÀN THÀNH GIẢI MÃ" : "THUA — ĐIỀU TRA KHÉP LẠI"}
             </h1>
             <p className="mt-2 min-h-5 font-serif text-sm leading-relaxed text-sepia">
               {result.win
                 ? "Hồ sơ giải mã hợp lệ đã được niêm phong và lưu vào Bảng Vàng."
-                : result.deathReason
-                  ? `Nhân vật của bạn đã tử vong: ${result.deathReason}`
-                  : ""}
+                : `Lý do thua: ${result.lossReason ?? (result.deathReason ? "Tử vong trong quá trình điều tra." : "Chưa phá được án.")}`}
             </p>
           </div>
 

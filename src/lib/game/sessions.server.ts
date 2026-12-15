@@ -15,6 +15,7 @@ import {
   finalize,
   isSuspiciouslyFast,
   newCoreState,
+  publicLossReason,
   resolveClues,
   trapNote,
   type CoreState,
@@ -87,6 +88,7 @@ function buildView(row: Row, now: number, injured = false): GameView {
   };
 
   if (row.status !== "ACTIVE") {
+    const lossReason = publicLossReason(row.is_win, row.decode_score ?? 0, row.death_reason);
     return {
       ...base,
       bigIndex: 5,
@@ -98,7 +100,8 @@ function buildView(row: Row, now: number, injured = false): GameView {
         win: row.is_win,
         score: row.decode_score ?? 0,
         rank: (row.rank_tier as "S" | "A" | "B" | null) ?? null,
-        deathReason: row.death_reason,
+        deathReason: row.death_reason ? lossReason : null,
+        lossReason,
       },
     };
   }

@@ -498,6 +498,21 @@ export function finalize(state: CoreState, dead: boolean): FinalResult {
   return { win, score, rank };
 }
 
+/** Only allowlisted, spoiler-free summaries may leave the server, including for old rows. */
+export function publicLossReason(win: boolean, score: number, deathReason: string | null): string | null {
+  if (win) return null;
+  if (deathReason) {
+    if (deathReason === TIMEOUT_DEATH_REASON) return "Không kịp thoát khỏi nguy hiểm.";
+    if (/ngộ độc|liều độc/iu.test(deathReason)) return "Trúng độc.";
+    if (/ban chết|khép tội/iu.test(deathReason)) return "Bị xử tử.";
+    if (/giết|hạ sát|diệt khẩu|thủ tiêu|trừ khử|chí mạng|bẫy|bị hại/iu.test(deathReason)) {
+      return "Bị sát hại.";
+    }
+    return "Tử vong trong quá trình điều tra.";
+  }
+  return score < WIN_THRESHOLD ? "Chưa đủ điểm giải mã." : "Chưa phá được án.";
+}
+
 type Clue = {
   id: string;
   title: string;

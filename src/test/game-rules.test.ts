@@ -8,6 +8,8 @@ import {
   finalize,
   newCoreState,
   resolveClues,
+  publicLossReason,
+  buildQuestions,
   type CoreState,
   type StepOutcome,
 } from "@/lib/game/rules.server";
@@ -190,5 +192,47 @@ describe("game rules", () => {
     expect(finalize(state, false)).toEqual({ win: true, score: 100, rank: "S" });
     expect(finalize({ ...state, q5Correct: false }, false).win).toBe(false);
     expect(finalize({ ...state, rawScore: 59 }, false).win).toBe(false);
+  });
+
+  it("reports assassination without revealing factions, the killer or the failed answer", () => {
+    const out = play(3, ["B", "b", "B", "c", "B", "a"]);
+    expect(publicLossReason(false, out.state.rawScore, out.deathReason)).toBe("Bị sát hại.");
+  });
+
+  it("reports poison without exposing which items were poisoned", () => {
+    const first = applyTrap(newCoreState(3), 1);
+    const second = applyTrap(first.state, 2);
+    expect(publicLossReason(false, 0, second.deathReason)).toBe("Trúng độc.");
+  });
+
+  it("reports survival timeout without revealing a safe choice", () => {
+    const out = play(3, ["B", null]);
+    expect(publicLossReason(false, 15, out.deathReason)).toBe("Không kịp thoát khỏi nguy hiểm.");
+  });
+
+  it("reports execution without exposing the private evidence", () => {
+    const out = play(1, ["B", "b", "A"]);
+    expect(publicLossReason(false, 20, out.deathReason)).toBe("Bị xử tử.");
+  });
+
+  it("distinguishes insufficient points from an unsolved case, but never identifies an answer", () => {
+    expect(publicLossReason(false, 59, null)).toBe("Chưa đủ điểm giải mã.");
+    expect(publicLossReason(false, 60, null)).toBe("Chưa phá được án.");
+    expect(publicLossReason(true, 100, null)).toBeNull();
+  });
+
+  it("redacts every legacy death description and unknown stored text", () => {
+    const allowed = ["Trúng độc.", "Bị xử tử.", "Bị sát hại.", "Tử vong trong quá trình điều tra."];
+    for (const seed of ["SEED_A", "SEED_B"] as const) {
+      for (const question of buildQuestions(seed)) for (const option of question.options) {
+        for (const reason of [option.deathReason, ...Object.values(option.deathReasons ?? {})]) {
+          if (!reason) continue;
+          const summary = publicLossReason(false, 0, reason);
+          expect(allowed).toContain(summary);
+          expect(summary).not.toBe(reason);
+        }
+      }
+    }
+    expect(publicLossReason(false, 0, "Thái Y Viện Phán, BLACK, đáp án A")).toBe("Tử vong trong quá trình điều tra.");
   });
 });

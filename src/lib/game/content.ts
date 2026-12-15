@@ -182,6 +182,8 @@ export type GameResult = {
   score: number;
   rank: "S" | "A" | "B" | null;
   deathReason: string | null;
+  /** Server-sanitized summary; never contains plot details or the failed answer. */
+  lossReason?: string | null;
 };
 
 export type GameView = {
