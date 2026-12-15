@@ -6,20 +6,9 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Heading font supplied by the project owner (one Regular file). The weight range stops
- * the browser from faking a bold; glyphs it lacks fall back to the content font.
- */
-@font-face {
-  font-family: "iCiel BC Downtown";
-  src: url("/__l5e/assets-v1/ff8faccc-297d-4f1d-ae22-64c8f01dbfcd/icielbcdowntown-regular.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 /*
  * Design system: "Trục cuộn & chiếu trúc" — lacquer-dark palace night, aged silk paper,

@@ -1,0 +1,278 @@
+/* Owner-provided font pack. Keep weights and unicode ranges aligned with the source archive. */
+@font-face {
+  font-family: "iCiel BC Downtown";
+  src: url("/__l5e/assets-v1/ff8faccc-297d-4f1d-ae22-64c8f01dbfcd/icielbcdowntown-regular.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Niramit 400 italic — thai */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/3fb590af-69e3-4f7d-b369-b2ce60360a80/niramit-400-italic-thai.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+/* Niramit 400 italic — vietnamese */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/1ce5c3bb-33b1-4ac4-a6a6-f02a55fe42f8/niramit-400-italic-vietnamese.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Niramit 400 italic — latin-ext */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/d1f9606d-4c3e-4b66-9801-8a82f56a9652/niramit-400-italic-latin-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Niramit 400 italic — latin */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/7ab19a66-573c-407a-9b61-52e528b4bee0/niramit-400-italic-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Niramit 600 italic — thai */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/54d07e06-a096-421e-8186-7c40bffe9e58/niramit-600-italic-thai.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+/* Niramit 600 italic — vietnamese */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/73aea099-dfee-4ada-986f-bee0683f7e4a/niramit-600-italic-vietnamese.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Niramit 600 italic — latin-ext */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/b73059b5-20aa-4297-8052-75733889ef4c/niramit-600-italic-latin-ext.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Niramit 600 italic — latin */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/46deb957-48f7-4944-8b19-3c75ce445682/niramit-600-italic-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Niramit 400 normal — thai */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/5a2226e8-71e1-4a7a-a8bd-0e0104e20a77/niramit-400-normal-thai.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+/* Niramit 400 normal — vietnamese */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/5af2f3ca-3f77-47e5-928a-0c8095b3bb8a/niramit-400-normal-vietnamese.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Niramit 400 normal — latin-ext */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/ae6b48c9-38f5-4f6d-94b5-947a70d17474/niramit-400-normal-latin-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Niramit 400 normal — latin */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/4d0c56b7-d4c3-41b2-8346-a1b17eb345f7/niramit-400-normal-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Niramit 500 normal — thai */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/c721850d-ced5-4064-9896-720973a3f6d7/niramit-500-normal-thai.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+/* Niramit 500 normal — vietnamese */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/c12441e1-caf1-4e5f-91ba-0ec8a8caffd3/niramit-500-normal-vietnamese.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Niramit 500 normal — latin-ext */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/ee14002e-cc03-4cd5-a680-28a709605a24/niramit-500-normal-latin-ext.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Niramit 500 normal — latin */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/d12c5cff-6d19-42cc-8399-df16f3e19aec/niramit-500-normal-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Niramit 600 normal — thai */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/5ff2902c-974e-449d-bc2c-58ea7d501aa5/niramit-600-normal-thai.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+/* Niramit 600 normal — vietnamese */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/e7ff0201-b35d-4540-be84-c87d3d2bb1f7/niramit-600-normal-vietnamese.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Niramit 600 normal — latin-ext */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/601b0db5-cc39-4222-98e9-7f2de7393ec9/niramit-600-normal-latin-ext.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Niramit 600 normal — latin */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/93515439-a5f0-462b-8d38-3e0bf9743559/niramit-600-normal-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Niramit 700 normal — thai */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/26d9f025-8f26-46ec-b6e0-bf0749c82def/niramit-700-normal-thai.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+/* Niramit 700 normal — vietnamese */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/27045952-cb16-473c-88ef-3aababe48abd/niramit-700-normal-vietnamese.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Niramit 700 normal — latin-ext */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/83825907-1662-4946-8267-08c4025eaffe/niramit-700-normal-latin-ext.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Niramit 700 normal — latin */
+@font-face {
+  font-family: "Niramit";
+  src: url("/__l5e/assets-v1/a87c881e-ba66-4f76-abfa-141516169a27/niramit-700-normal-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Zalando Sans SemiExpanded variable 400–700 — vietnamese */
+@font-face {
+  font-family: "Zalando Sans SemiExpanded";
+  src: url("/__l5e/assets-v1/38670c4a-cb42-48cc-b05e-ce38f0665c3c/zalando-sans-semiexpanded-400-700-vietnamese.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Zalando Sans SemiExpanded variable 400–700 — latin-ext */
+@font-face {
+  font-family: "Zalando Sans SemiExpanded";
+  src: url("/__l5e/assets-v1/311dbc9c-c9ec-462c-b3ec-137956c81f31/zalando-sans-semiexpanded-400-700-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Zalando Sans SemiExpanded variable 400–700 — latin */
+@font-face {
+  font-family: "Zalando Sans SemiExpanded";
+  src: url("/__l5e/assets-v1/0da5eaa5-2720-4f1e-b396-69f12e947bb9/zalando-sans-semiexpanded-400-700-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

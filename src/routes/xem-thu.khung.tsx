@@ -37,6 +37,10 @@ export const Route = createFileRoute("/xem-thu/khung")({
     meta: [
       { title: "Khung xem thử — Phủ Hách Hòa Chi Án" },
       { name: "description", content: "Một màn chơi mẫu dùng để soát phông chữ và bố cục." },
+      { property: "og:title", content: "Khung xem thử — Phủ Hách Hòa Chi Án" },
+      { property: "og:description", content: "Một màn chơi mẫu dùng để soát phông chữ và bố cục." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
