@@ -59,7 +59,9 @@ function QuestionBody({
           <p role="status" className="mt-3 border border-vermilion/40 bg-silk-aged p-3 text-sm font-semibold text-vermilion">
             Mật lệnh cưỡng chế: chỉ đáp án {label(question.forcedOptionIndex)} có hiệu lực, bất kể thân phận.
             Các đáp án khác vô hiệu. Hết giờ, mật lệnh tự thi hành.
-            Nếu mật lệnh gây tử vong, bạn có 15% cơ hội được cứu để tiếp tục phá án.
+            {question.coercionConsequence === "injury"
+              ? " Nếu mật lệnh đẩy bạn vào hiểm cảnh: 15% được cứu nguyên vẹn; còn lại bị thương, trừ 10 điểm nhưng vẫn tiếp tục phá án."
+              : " Nếu mật lệnh gây tử vong, bạn có 15% cơ hội được cứu để tiếp tục phá án."}
           </p>
         ) : null}
         <div className="mt-4 space-y-2.5">

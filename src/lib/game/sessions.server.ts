@@ -54,6 +54,7 @@ function toCore(row: Row): CoreState {
     if (stored?.[0]) coercion[id] = { key: stored[0], rescue: stored[1] === "saved" };
   }
   return {
+    rulesVersion: subOrders(row)["__rules_version"]?.[0] === "2" ? 2 : 1,
     coercion,
     roleId: row.role_id,
     seed: row.case_seed as Seed,
@@ -106,6 +107,7 @@ function buildView(row: Row, now: number, injured = false): GameView {
   const byKey = new Map(q.options.map((o) => [o.key, o.text]));
   const startedAt = new Date(row.step_started_at).getTime();
   const timerMs = q.timer * 1000;
+  const mandate = core.coercion?.[q.id];
   return {
     ...base,
     bigIndex: Math.floor(row.step_index / 2) + 1,
@@ -114,8 +116,11 @@ function buildView(row: Row, now: number, injured = false): GameView {
       type: q.type,
       stepLabel: q.stepLabel,
       locked: q.locked,
-      ...(core.coercion?.[q.id]
-        ? { forcedOptionIndex: displayKeys(row).indexOf(core.coercion[q.id]!.key) }
+      ...(mandate
+        ? {
+            forcedOptionIndex: displayKeys(row).indexOf(mandate.key),
+            coercionConsequence: (core.rulesVersion ?? 1) >= 2 ? "injury" as const : "death" as const,
+          }
         : {}),
       timer: q.timer,
       title: q.title,
@@ -234,9 +239,9 @@ export async function startSession(input: {
   );
   if (wait > 0) return { ok: false, retryAfterSec: wait };
 
-  const core = newCoreState(input.roleId);
-  const orders: Record<string, string[]> = {};
-  for (const q of buildQuestions(core.seed)) {
+  const core = newCoreState(input.roleId, 2);
+  const orders: Record<string, string[]> = { "__rules_version": ["2"] };
+  for (const q of buildQuestions(core.seed, core.rulesVersion)) {
     if (q.type === "SUB") orders[q.id] = shuffle(q.options.map((o) => o.key));
   }
   const coercion = drawCoercion(core.seed, (size) => Math.floor(Math.random() * size));

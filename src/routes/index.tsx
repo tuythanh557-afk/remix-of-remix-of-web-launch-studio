@@ -228,16 +228,17 @@ function Index() {
             giữ kín hoàn toàn.
           </li>
           <li>
-            Vượt qua 5 Câu Lớn (90s/câu) lồng ghép 5 Câu Nhỏ sinh tồn (15s/câu, riêng Câu 4.1 chỉ
-            có 5s).
+            Vượt qua 5 Câu Lớn (90s/câu) lồng ghép 5 Câu Nhỏ sinh tồn (15s/câu trong ván mới).
           </li>
           <li>
             Câu 2 và Câu 4 cưỡng chế một đáp án ngẫu nhiên mỗi ván, áp dụng cho mọi nhân vật
             và giữ nguyên khi tải lại. Đáp án khác vô hiệu; hết giờ mật lệnh tự thi hành.
           </li>
           <li>
-            Nếu đáp án cưỡng chế gây tử vong, có 15% cơ hội được cứu để tiếp tục.
-            Cơ hội được cứu được chốt một lần cho mỗi câu trong phiên, không đổi khi tải lại.
+            Trong ván mới, nếu mật lệnh đưa bạn vào hiểm cảnh: 15% được cứu nguyên vẹn;
+            còn lại bị thương và trừ 10 điểm, không chết vì lựa chọn bắt buộc.
+            Kết quả được chốt một lần mỗi câu, không đổi khi tải lại.
+            Ván đã mở trước bản cân bằng vẫn giữ luật cũ (Câu 4.1: 5s, mật lệnh có thể gây tử vong).
             Bạn vẫn phải sống sót, phá án đúng và đủ điểm mới thắng.
           </li>
           <li>

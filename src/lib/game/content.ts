@@ -159,6 +159,8 @@ export type PublicQuestion = {
   locked: boolean;
   /** A public mandate, not the correct answer or hidden rescue draw. */
   forcedOptionIndex?: number;
+  /** Consequence of an unlucky compulsory choice, never the private rescue draw. */
+  coercionConsequence?: "injury" | "death";
   timer: number;
   title: string;
   prompt: string;

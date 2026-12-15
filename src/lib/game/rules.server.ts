@@ -66,7 +66,7 @@ type Question = Omit<PublicQuestion, "options"> & { options: Option[] };
 
 const ALL: Faction[] = ["BLACK", "WHITE", "NEUTRAL"];
 
-export function buildQuestions(seed: Seed): Question[] {
+export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
   const isB = seed === "SEED_B";
   return [
     {
@@ -243,12 +243,12 @@ export function buildQuestions(seed: Seed): Question[] {
     {
       id: "4.1",
       type: "SUB",
-      stepLabel: "Câu Nhỏ 4.1 · Sinh Tồn (5s)",
+      stepLabel: rulesVersion >= 2 ? "Câu Nhỏ 4.1 · Sinh Tồn" : "Câu Nhỏ 4.1 · Sinh Tồn (5s)",
       locked: false,
-      timer: 5,
+      timer: rulesVersion >= 2 ? 15 : 5,
       title: "Lời đe dọa lúc nửa đêm",
       prompt:
-        "Khi hồ sơ sắp đóng, một bóng người chặn đường bạn ở khúc quanh tối, ép bạn chọn thái độ ngay trong 5 giây:",
+        `Khi hồ sơ sắp đóng, một bóng người chặn đường bạn ở khúc quanh tối, ép bạn chọn thái độ ngay trong ${rulesVersion >= 2 ? 15 : 5} giây:`,
       options: [
         {
           key: "a",
@@ -341,6 +341,7 @@ export function drawCoercion(seed: Seed, draw: (size: number) => number): Coerci
 }
 
 export type CoreState = {
+  rulesVersion?: number;
   coercion?: Coercion;
   roleId: number;
   seed: Seed;
@@ -361,9 +362,10 @@ export type StepOutcome = {
   finished: boolean;
 };
 
-export function newCoreState(roleId: number): CoreState {
+export function newCoreState(roleId: number, rulesVersion = 1): CoreState {
   const seed = seedForRole(roleId);
   return {
+    rulesVersion,
     roleId,
     seed,
     faction: factionFor(roleId, seed),
@@ -377,7 +379,7 @@ export function newCoreState(roleId: number): CoreState {
 }
 
 export function currentQuestion(state: CoreState): Question {
-  const q = buildQuestions(state.seed)[state.stepIndex];
+  const q = buildQuestions(state.seed, state.rulesVersion)[state.stepIndex];
   if (!q) throw new Error("No current question");
   return q;
 }
@@ -418,7 +420,14 @@ export function applyAnswer(state: CoreState, choiceKey: string | null): StepOut
   const opt = q.options.find((o) => o.key === choiceKey);
   if (!opt) throw new Error("Unknown option");
 
-  if (opt.deathFactions?.includes(state.faction) && !mandate?.rescue) {
+  const lethal = opt.deathFactions?.includes(state.faction) === true;
+  if (lethal && mandate && (state.rulesVersion ?? 1) >= 2 && !mandate.rescue) {
+    // A compulsory choice must never seal a loss before the player can solve the case.
+    // The original 15% draw still grants a full rescue; otherwise pay a 10-point injury.
+    next.rawScore += (opt.points ?? 0) - 10;
+    return advance(true);
+  }
+  if (lethal && !mandate?.rescue) {
     return die(
       state,
       opt.deathReasons?.[state.faction] ?? opt.deathReason ?? TIMEOUT_DEATH_REASON,

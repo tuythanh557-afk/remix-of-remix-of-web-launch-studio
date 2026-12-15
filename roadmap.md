@@ -1,5 +1,8 @@
 # Lộ trình
 
+- [x] Rà soát plot và đường thắng của đủ sáu OC; cân bằng cưỡng chế, thời gian sinh tồn cho ván mới, giữ nguyên lượt cũ.
+- [x] Kiểm thử 96 tổ hợp mật lệnh/cứu của sáu OC; toàn bộ 72 kiểm thử đạt; chơi trọn ván thắng qua giao diện, tải lại giữ kết quả; đã xóa lượt thử.
+
 - [x] Đối chiếu phần chơi chính với toàn bộ tài liệu gốc: nhân vật, câu hỏi, vật chứng, bẫy, chấm điểm, kết thúc và Bảng Vàng.
 - [x] Bổ sung bối cảnh, biên bản, dòng thời gian và vật chứng đầy đủ; giữ nguyên nội dung mẫu tại `/xem-thu`.
 - [x] Chơi thử lại luồng chính và kiểm tra nội dung mới trên giao diện.
