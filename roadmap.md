@@ -17,7 +17,7 @@
 
 - [x] Tái hiện lỗi vào chơi trên Vercel: thiếu cấu hình máy chủ kết nối dữ liệu; bản xem trước tạo lượt chơi thành công.
 - [x] Chuẩn bị hướng dẫn cấu hình Vercel và dọn đúng hai lượt chơi thử của lần kiểm tra này.
-- [ ] Giữ Vercel và kết nối dịch vụ dữ liệu riêng; chủ dự án chưa có dịch vụ, cần tạo và cấp kết nối riêng trước khi triển khai hay chuyển dữ liệu.
+- [x] Vercel đã tới dịch vụ dữ liệu riêng; thử vào chơi xác nhận lỗi mới là thiếu bảng public.game_sessions.
 - [x] Chuẩn bị cấu trúc dữ liệu riêng khớp 24 cột, chỉ mục và quyền riêng tư; chọn đúng môi trường chạy Vercel; 37 kiểm thử đạt, không thay luật hoặc dữ liệu Cloud.
-- [ ] Chuyển dữ liệu nguyên mã khách và thử trọn luồng trên Vercel; chờ dự án riêng, cấu hình kết nối và triển khai lại.
+- [ ] Tạo bảng riêng tư bằng cấu trúc đã chuẩn bị, chuyển dữ liệu nguyên mã khách và thử trọn luồng trên Vercel; chờ áp dụng cấu trúc trong dự án riêng.
 - [x] Chuẩn bị hướng dẫn tạo dự án riêng từng bước theo yêu cầu của chủ dự án.
