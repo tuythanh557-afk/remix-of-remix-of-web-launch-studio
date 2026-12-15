@@ -236,11 +236,8 @@ function Index() {
             và giữ nguyên khi tải lại. Đáp án khác vô hiệu; hết giờ mật lệnh tự thi hành.
           </li>
           <li>
-            Trong ván mới, nếu mật lệnh đưa bạn vào hiểm cảnh: 15% được cứu nguyên vẹn;
-            còn lại bị thương và trừ 10 điểm, không chết vì lựa chọn bắt buộc.
-            Kết quả được chốt một lần mỗi câu, không đổi khi tải lại.
-            Ván đã mở trước bản cân bằng vẫn giữ luật cũ (Câu 4.1: 5s, mật lệnh có thể gây tử vong).
-            Bạn vẫn phải sống sót, phá án đúng và đủ điểm mới thắng.
+            Kết quả được chốt một lần mỗi câu, không đổi khi tải lại, bạn vẫn phải sống sót, phá án
+            đúng và đủ điểm mới thắng.
           </li>
           <li>
             Chọn sai bẫy tử vong ở Câu Nhỏ hoặc hết giờ câu nhỏ sẽ kết thúc màn chơi ngay lập tức.
@@ -249,11 +246,11 @@ function Index() {
           <li>Mỗi người chơi chỉ mở được một phiên điều tra mới sau mỗi 30 giây.</li>
           <li>
             Cần đạt tối thiểu <strong>60 / 100 điểm</strong>, sống sót qua Câu 5.1 và chọn đúng
-            trùm cuối ở Câu 5 để Thắng.
+            trùm cuối để thắng.
           </li>
           <li>
-            Điểm thô tối đa là 110 và được chuẩn hóa trong khoảng 0–100. Hạng S: 90–100; hạng A:
-            75–89; hạng B: 60–74.
+            Điểm được chuẩn hóa trong khoảng 0–100. Hạng S: 90–100; hạng A: 75–89; hạng B:
+            60–74.
           </li>
         </ul>
       ),
