@@ -14,3 +14,7 @@
 
 - [x] Hoàn tất kiểm tra và lưu bộ phông nhúng: 28 tệp WOFF2 hợp lệ, đủ ba họ phông và tám tổ hợp kiểu chữ trên năm màn ở ba kích thước.
 - [x] Kiểm tra trang Vercel hiện tại: tám tổ hợp kiểu chữ tải thành công, không còn lỗi tài nguyên phông; trang chính không tràn trên điện thoại, máy tính bảng và máy tính.
+
+- [x] Tái hiện lỗi vào chơi trên Vercel: thiếu cấu hình máy chủ kết nối dữ liệu; bản xem trước tạo lượt chơi thành công.
+- [x] Chuẩn bị hướng dẫn cấu hình Vercel và dọn đúng hai lượt chơi thử của lần kiểm tra này.
+- [ ] Giữ Vercel và kết nối dịch vụ dữ liệu riêng; chủ dự án chưa có dịch vụ, cần tạo và cấp kết nối riêng trước khi triển khai hay chuyển dữ liệu.
