@@ -21,3 +21,5 @@
 - [x] Chuẩn bị cấu trúc dữ liệu riêng khớp 24 cột, chỉ mục và quyền riêng tư; chọn đúng môi trường chạy Vercel; 37 kiểm thử đạt, không thay luật hoặc dữ liệu Cloud.
 - [ ] Tạo bảng riêng tư bằng cấu trúc đã chuẩn bị, chuyển dữ liệu nguyên mã khách và thử trọn luồng trên Vercel; chờ áp dụng cấu trúc trong dự án riêng.
 - [x] Chuẩn bị hướng dẫn tạo dự án riêng từng bước theo yêu cầu của chủ dự án.
+- [x] Kiểm tra lỗi cửa sổ cấp quyền: kết nối vẫn liệt kê được dự án riêng; không cần gửi lại khóa bí mật.
+- [ ] Đối chiếu dự án riêng với Vercel rồi tạo bảng qua kết nối đã cấp quyền.
