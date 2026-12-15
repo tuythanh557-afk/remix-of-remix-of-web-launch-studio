@@ -19,7 +19,9 @@
 - [x] Chuẩn bị hướng dẫn cấu hình Vercel và dọn đúng hai lượt chơi thử của lần kiểm tra này.
 - [x] Vercel đã tới dịch vụ dữ liệu riêng; thử vào chơi xác nhận lỗi mới là thiếu bảng public.game_sessions.
 - [x] Chuẩn bị cấu trúc dữ liệu riêng khớp 24 cột, chỉ mục và quyền riêng tư; chọn đúng môi trường chạy Vercel; 37 kiểm thử đạt, không thay luật hoặc dữ liệu Cloud.
-- [ ] Tạo bảng riêng tư bằng cấu trúc đã chuẩn bị, chuyển dữ liệu nguyên mã khách và thử trọn luồng trên Vercel; chờ áp dụng cấu trúc trong dự án riêng.
+- [x] Tạo bảng riêng tư đủ 24 cột và ba chỉ mục trong dự án riêng đã xác nhận; RLS bật, không policy, trình duyệt không có quyền đọc.
+- [x] Kiểm tra Vercel vào màn chơi và tải lại tiếp tục cùng lượt, không còn lỗi mất kết nối; xóa đúng lượt thử vừa tạo.
+- [ ] Chuyển hai lượt chơi cũ nguyên mã khách; vẫn chờ phương thức nhập tệp an toàn không làm lộ mã truy cập riêng tư.
 - [x] Chuẩn bị hướng dẫn tạo dự án riêng từng bước theo yêu cầu của chủ dự án.
 - [x] Kiểm tra lỗi cửa sổ cấp quyền: kết nối vẫn liệt kê được dự án riêng; không cần gửi lại khóa bí mật.
-- [ ] Đối chiếu dự án riêng với Vercel rồi tạo bảng qua kết nối đã cấp quyền.
+- [x] Chủ dự án xác nhận đúng dự án riêng; tạo bảng qua kết nối đã cấp quyền và xác nhận Vercel đọc/ghi thành công.
