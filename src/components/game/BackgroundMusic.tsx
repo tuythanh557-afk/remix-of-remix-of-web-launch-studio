@@ -1,6 +1,7 @@
 import { LoaderCircle, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import chorus from "@/assets/dai-mong-quy-chorus.mp3.asset.json";
+import { mediaUrl } from "@/lib/media";
 
 export function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -39,7 +40,7 @@ export function BackgroundMusic() {
     <div className="relative shrink-0">
       <audio
         ref={audioRef}
-        src={chorus.url}
+        src={mediaUrl(chorus)}
         loop
         preload="none"
         onPlay={() => setPlaying(true)}

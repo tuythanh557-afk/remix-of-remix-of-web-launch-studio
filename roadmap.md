@@ -1,5 +1,8 @@
 # Lộ trình
 
+- [x] Rà soát toàn bộ yêu cầu; 80 kiểm thử đạt, chơi ván thắng/thua và tải lại đúng; sửa đường dẫn nhạc/ảnh bìa, ghi kết quả trong docs/kiem-tra-hoan-tat.md.
+- [ ] Triển khai bản sửa nhạc/ảnh bìa và kiểm tra lại Vercel; chờ quyền triển khai Vercel hoặc chủ dự án triển khai lại.
+
 - [x] Rà soát plot và đường thắng của đủ sáu OC; cân bằng cưỡng chế, thời gian sinh tồn cho ván mới, giữ nguyên lượt cũ.
 - [x] Kiểm thử 96 tổ hợp mật lệnh/cứu của sáu OC; toàn bộ 72 kiểm thử đạt; chơi trọn ván thắng qua giao diện, tải lại giữ kết quả; đã xóa lượt thử.
 

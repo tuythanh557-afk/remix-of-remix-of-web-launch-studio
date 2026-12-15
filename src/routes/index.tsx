@@ -13,6 +13,7 @@ import { ScrollDialog } from "@/components/game/ScrollDialog";
 import { answerQuestion, getGameState, inspectTrap, startGame } from "@/lib/game.functions";
 import shareCover from "@/assets/share-cover.jpg.asset.json";
 import { getSiteOrigin } from "@/lib/site.functions";
+import { mediaUrl } from "@/lib/media";
 import {
   CASE_BACKGROUND,
   CASE_SETTING,
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/")({
     }
   },
   head: ({ loaderData }) => {
-    const cover = loaderData?.origin ? `${loaderData.origin}${shareCover.url}` : null;
+    const cover = mediaUrl(shareCover);
     return {
       meta: [
         { title: TITLE },
