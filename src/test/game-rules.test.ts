@@ -196,23 +196,23 @@ describe("game rules", () => {
 
   it("reports assassination without revealing factions, the killer or the failed answer", () => {
     const out = play(3, ["B", "b", "B", "c", "B", "a"]);
-    expect(publicLossReason(false, out.state.rawScore, out.deathReason)).toBe("Bị sát hại.");
+    expect(publicLossReason(false, out.state.rawScore, out.deathReason)).toBe("Bị sát hại. Bạn đang lần theo vụ án, ai đó lại muốn khép luôn hồ sơ của bạn.");
   });
 
   it("reports poison without exposing which items were poisoned", () => {
     const first = applyTrap(newCoreState(3), 1);
     const second = applyTrap(first.state, 2);
-    expect(publicLossReason(false, 0, second.deathReason)).toBe("Trúng độc.");
+    expect(publicLossReason(false, 0, second.deathReason)).toBe("Trúng độc. Vụ án chưa tiêu hóa xong, cơ thể đã xin nghỉ trước.");
   });
 
   it("reports survival timeout without revealing a safe choice", () => {
     const out = play(3, ["B", null]);
-    expect(publicLossReason(false, 15, out.deathReason)).toBe("Không kịp thoát khỏi nguy hiểm.");
+    expect(publicLossReason(false, 15, out.deathReason)).toBe("Không kịp thoát khỏi nguy hiểm. Bạn còn đang cân nhắc, Diêm Vương đã chấm công.");
   });
 
   it("reports execution without exposing the private evidence", () => {
     const out = play(1, ["B", "b", "A"]);
-    expect(publicLossReason(false, 20, out.deathReason)).toBe("Bị xử tử.");
+    expect(publicLossReason(false, 20, out.deathReason)).toBe("Bị xử tử. Chưa kịp phá án đã được triều đình cho nghỉ vĩnh viễn.");
   });
 
   it("distinguishes insufficient points from an unsolved case, but never identifies an answer", () => {
@@ -222,7 +222,7 @@ describe("game rules", () => {
   });
 
   it("redacts every legacy death description and unknown stored text", () => {
-    const allowed = ["Trúng độc.", "Bị xử tử.", "Bị sát hại.", "Tử vong trong quá trình điều tra."];
+    const allowed = ["Trúng độc. Vụ án chưa tiêu hóa xong, cơ thể đã xin nghỉ trước.", "Bị xử tử. Chưa kịp phá án đã được triều đình cho nghỉ vĩnh viễn.", "Bị sát hại. Bạn đang lần theo vụ án, ai đó lại muốn khép luôn hồ sơ của bạn.", "Tử vong trong quá trình điều tra. Hồ sơ còn dang dở, người phá án đã thành hồ sơ."];
     for (const seed of ["SEED_A", "SEED_B"] as const) {
       for (const question of buildQuestions(seed)) for (const option of question.options) {
         for (const reason of [option.deathReason, ...Object.values(option.deathReasons ?? {})]) {
@@ -233,6 +233,6 @@ describe("game rules", () => {
         }
       }
     }
-    expect(publicLossReason(false, 0, "Thái Y Viện Phán, BLACK, đáp án A")).toBe("Tử vong trong quá trình điều tra.");
+    expect(publicLossReason(false, 0, "Thái Y Viện Phán, BLACK, đáp án A")).toBe("Tử vong trong quá trình điều tra. Hồ sơ còn dang dở, người phá án đã thành hồ sơ.");
   });
 });

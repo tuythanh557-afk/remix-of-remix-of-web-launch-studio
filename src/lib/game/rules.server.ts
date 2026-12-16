@@ -502,13 +502,13 @@ export function finalize(state: CoreState, dead: boolean): FinalResult {
 export function publicLossReason(win: boolean, score: number, deathReason: string | null): string | null {
   if (win) return null;
   if (deathReason) {
-    if (deathReason === TIMEOUT_DEATH_REASON) return "Không kịp thoát khỏi nguy hiểm.";
-    if (/ngộ độc|liều độc/iu.test(deathReason)) return "Trúng độc.";
-    if (/ban chết|khép tội/iu.test(deathReason)) return "Bị xử tử.";
+    if (deathReason === TIMEOUT_DEATH_REASON) return "Không kịp thoát khỏi nguy hiểm. Bạn còn đang cân nhắc, Diêm Vương đã chấm công.";
+    if (/ngộ độc|liều độc/iu.test(deathReason)) return "Trúng độc. Vụ án chưa tiêu hóa xong, cơ thể đã xin nghỉ trước.";
+    if (/ban chết|khép tội/iu.test(deathReason)) return "Bị xử tử. Chưa kịp phá án đã được triều đình cho nghỉ vĩnh viễn.";
     if (/giết|hạ sát|diệt khẩu|thủ tiêu|trừ khử|chí mạng|bẫy|bị hại/iu.test(deathReason)) {
-      return "Bị sát hại.";
+      return "Bị sát hại. Bạn đang lần theo vụ án, ai đó lại muốn khép luôn hồ sơ của bạn.";
     }
-    return "Tử vong trong quá trình điều tra.";
+    return "Tử vong trong quá trình điều tra. Hồ sơ còn dang dở, người phá án đã thành hồ sơ.";
   }
   return score < WIN_THRESHOLD ? "Chưa đủ điểm giải mã." : "Chưa phá được án.";
 }
