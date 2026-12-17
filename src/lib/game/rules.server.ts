@@ -502,13 +502,13 @@ export function finalize(state: CoreState, dead: boolean): FinalResult {
 export function publicLossReason(win: boolean, score: number, deathReason: string | null): string | null {
   if (win) return null;
   if (deathReason) {
-    if (deathReason === TIMEOUT_DEATH_REASON) return "Không kịp thoát khỏi nguy hiểm. Bạn còn đang cân nhắc, Diêm Vương đã chấm công.";
-    if (/ngộ độc|liều độc/iu.test(deathReason)) return "Trúng độc. Vụ án chưa tiêu hóa xong, cơ thể đã xin nghỉ trước.";
-    if (/ban chết|khép tội/iu.test(deathReason)) return "Bị xử tử. Chưa kịp phá án đã được triều đình cho nghỉ vĩnh viễn.";
+    if (deathReason === TIMEOUT_DEATH_REASON) return "Không kịp thoát khỏi nguy hiểm. Bạn cân nhắc rất kỹ, tiếc là nguy hiểm không kiên nhẫn đến thế.";
+    if (/ngộ độc|liều độc/iu.test(deathReason)) return "Trúng độc. Bạn còn định phá án, chất độc đã cho bạn nghỉ sớm.";
+    if (/ban chết|khép tội/iu.test(deathReason)) return "Bị xử tử. Bạn chưa kịp chốt vụ án, triều đình đã chốt án của bạn.";
     if (/giết|hạ sát|diệt khẩu|thủ tiêu|trừ khử|chí mạng|bẫy|bị hại/iu.test(deathReason)) {
-      return "Bị sát hại. Bạn đang lần theo vụ án, ai đó lại muốn khép luôn hồ sơ của bạn.";
+      return "Bị sát hại. Bạn đi tìm hung thủ, chẳng may lại thành nạn nhân tiếp theo.";
     }
-    return "Tử vong trong quá trình điều tra. Hồ sơ còn dang dở, người phá án đã thành hồ sơ.";
+    return "Tử vong trong quá trình điều tra. Hồ sơ vẫn còn mở, chỉ có người điều tra là hết ca vĩnh viễn.";
   }
   return score < WIN_THRESHOLD ? "Chưa đủ điểm giải mã." : "Chưa phá được án.";
 }
