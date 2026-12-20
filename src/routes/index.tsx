@@ -118,7 +118,8 @@ function Index() {
   const resume = useMutation({
     mutationFn: (v: { sessionId: string; guestToken: string }) => stateFn({ data: v }),
     onSuccess: applyView,
-    onError: () => setScreen("gate"),
+    // A failed request does not mean the saved session has disappeared.
+    onError: () => setError(CONNECTION_ERROR),
   });
 
   const start = useMutation({
@@ -305,9 +306,31 @@ function Index() {
 
       {screen === "boot" ? (
         <main className="flex flex-1 items-center justify-center p-6">
-          <p role="status" className="font-serif text-sm italic text-mist">
-            Đang mở hồ sơ mật…
-          </p>
+          {error ? (
+            <div className="max-w-md space-y-4 text-center">
+              <p role="alert" className="font-serif text-sm text-mist">
+                {error} Lượt chơi đã lưu vẫn được giữ nguyên.
+              </p>
+              <button
+                type="button"
+                disabled={resume.isPending}
+                onClick={() => {
+                  const sessionId = window.localStorage.getItem(SESSION_KEY);
+                  if (sessionId && guestToken) {
+                    setError(null);
+                    resume.mutate({ sessionId, guestToken });
+                  }
+                }}
+                className="bg-vermilion px-5 py-3 text-sm font-bold text-silk disabled:opacity-50"
+              >
+                Thử lại lượt đang chơi
+              </button>
+            </div>
+          ) : (
+            <p role="status" className="font-serif text-sm italic text-mist">
+              Đang mở hồ sơ mật…
+            </p>
+          )}
         </main>
       ) : null}
 

@@ -1,7 +1,11 @@
 # Lộ trình
 
+- [x] Rà soát web ngày 20/12: 82 kiểm thử đạt; chơi thắng/thua, tải lại và Bảng Vàng đúng; không tràn ngang tại 360/820/1280px; nhạc và ảnh bìa hoạt động trên Lovable và Vercel.
+- [x] Sửa lỗi mất mạng khi mở lại lượt: giữ nguyên mã lượt, hiện nút thử lại; xác minh mạng hồi phục tiếp tục đúng lượt đang chơi. Cảnh báo thuộc tính do trình chỉnh sửa chèn vào thẻ html không tái hiện trên hai trang công khai; không che cảnh báo toàn ứng dụng.
+- [ ] Triển khai bản sửa tiếp tục lượt lên Vercel; chờ chủ dự án triển khai lại hoặc quyền triển khai Vercel.
+
 - [x] Rà soát toàn bộ yêu cầu; 80 kiểm thử đạt, chơi ván thắng/thua và tải lại đúng; sửa đường dẫn nhạc/ảnh bìa, ghi kết quả trong docs/kiem-tra-hoan-tat.md.
-- [ ] Triển khai bản sửa nhạc/ảnh bìa và kiểm tra lại Vercel; chờ quyền triển khai Vercel hoặc chủ dự án triển khai lại.
+- [x] Kiểm tra lại Vercel ngày 20/12: ảnh bìa trả 200, nhạc phát thật, Bảng Vàng tải được.
 
 - [x] Rà soát plot và đường thắng của đủ sáu OC; cân bằng cưỡng chế, thời gian sinh tồn cho ván mới, giữ nguyên lượt cũ.
 - [x] Kiểm thử 96 tổ hợp mật lệnh/cứu của sáu OC; toàn bộ 72 kiểm thử đạt; chơi trọn ván thắng qua giao diện, tải lại giữ kết quả; đã xóa lượt thử.
@@ -27,7 +31,7 @@
 - [x] Chuẩn bị cấu trúc dữ liệu riêng khớp 24 cột, chỉ mục và quyền riêng tư; chọn đúng môi trường chạy Vercel; 37 kiểm thử đạt, không thay luật hoặc dữ liệu Cloud.
 - [x] Tạo bảng riêng tư đủ 24 cột và ba chỉ mục trong dự án riêng đã xác nhận; RLS bật, không policy, trình duyệt không có quyền đọc.
 - [x] Kiểm tra Vercel vào màn chơi và tải lại tiếp tục cùng lượt, không còn lỗi mất kết nối; xóa đúng lượt thử vừa tạo.
-- [ ] Chuyển hai lượt chơi cũ nguyên mã khách; vẫn chờ phương thức nhập tệp an toàn không làm lộ mã truy cập riêng tư.
+- [x] Không nhập hai lượt thử cũ theo lựa chọn 1 của chủ dự án; không xóa hoặc thay đổi dữ liệu đang có.
 - [x] Chuẩn bị hướng dẫn tạo dự án riêng từng bước theo yêu cầu của chủ dự án.
 - [x] Kiểm tra lỗi cửa sổ cấp quyền: kết nối vẫn liệt kê được dự án riêng; không cần gửi lại khóa bí mật.
 - [x] Chủ dự án xác nhận đúng dự án riêng; tạo bảng qua kết nối đã cấp quyền và xác nhận Vercel đọc/ghi thành công.
