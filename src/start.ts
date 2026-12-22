@@ -3,18 +3,40 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
+function withSecurityHeaders(response: Response): Response {
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("Referrer-Policy", "no-referrer");
+  response.headers.set(
+    "Permissions-Policy",
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  );
+  response.headers.set(
+    "Content-Security-Policy",
+    "object-src 'none'; base-uri 'self'; form-action 'self'",
+  );
+  const contentType = response.headers.get("content-type") ?? "";
+  if (contentType.includes("text/html") || contentType.includes("application/json")) {
+    response.headers.set("Cache-Control", "no-store");
+  }
+  return response;
+}
+
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
-    return await next();
+    const result = await next();
+    withSecurityHeaders(result.response);
+    return result;
   } catch (error) {
     if (error != null && typeof error === "object" && "statusCode" in error) {
       throw error;
     }
     console.error(error);
-    return new Response(renderErrorPage(), {
-      status: 500,
-      headers: { "content-type": "text/html; charset=utf-8" },
-    });
+    return withSecurityHeaders(
+      new Response(renderErrorPage(), {
+        status: 500,
+        headers: { "content-type": "text/html; charset=utf-8" },
+      }),
+    );
   }
 });
 

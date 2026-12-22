@@ -46,6 +46,7 @@ export const inspectTrap = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => openTrap(data));
 
-export const fetchLeaderboard = createServerFn({ method: "GET" })
+// POST keeps the private guest token out of URLs, browser history and request logs.
+export const fetchLeaderboard = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ guestToken: guestToken.nullable() }).parse(d))
   .handler(async ({ data }) => getLeaderboard(data.guestToken));

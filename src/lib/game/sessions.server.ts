@@ -76,7 +76,8 @@ function displayKeys(row: Row): string[] {
   return subOrders(row)[q.id] ?? q.options.map((o) => o.key);
 }
 
-function buildView(row: Row, now: number, injured = false): GameView {
+// Exported only so the privacy boundary can be tested with complete private rows.
+export function buildView(row: Row, now: number, injured = false): GameView {
   const core = toCore(row);
   const base = {
     sessionId: row.id,
