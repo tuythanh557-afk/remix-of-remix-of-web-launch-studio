@@ -77,17 +77,26 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 90,
       title: "Xác định cơ chế trúng độc",
       prompt:
-        "Khi ngân châm thử trà không đổi màu nhưng Thái Hậu vẫn trúng độc chết, đâu là manh mối cốt lõi?",
+        "Khi ngân châm thử trà không đổi màu nhưng Thái Hậu vẫn trúng độc chết, giả thuyết nào khớp nhất với vết tích trên chén, vết thương và lư trầm?",
       options: [
-        { key: "A", text: "Độc nằm trong không khí Điện Trường Lạc." },
+        {
+          key: "A",
+          text: "Độc phát tán trong khói trầm; vết xước và lớp bột trên quai chén chỉ là dấu vết xuất hiện sau khi Thái Hậu đã hít khí độc.",
+        },
         {
           key: "B",
-          text: "Độc ngấm qua vết xước ở ngón tay từ quai chén sứt, kết hợp chất xúc tác trong lư trầm.",
+          text: "Bột trên quai chén sứt ngấm qua vết xước; Dạ Lai Hương trong lư trầm chỉ đẩy nhanh dược tính sau khi độc đã vào máu.",
           points: 15,
           correct: true,
         },
-        { key: "C", text: "Thái Hậu tự uống độc trước khi dùng trà." },
-        { key: "D", text: "Có người đánh tráo ấm trà sau khi Thái Hậu chết." },
+        {
+          key: "C",
+          text: "Thái Hậu đã uống thuốc an thần nhiễm độc từ trước; chén sứt và mùi trầm bất thường là dấu vết được bố trí để che giấu liều thuốc.",
+        },
+        {
+          key: "D",
+          text: "Ấm trà bị tráo sau khi nhập điện; bột không tan được thêm vào để giả cơ chế ngấm qua da, còn lư trầm nhằm xóa mùi thuốc.",
+        },
       ],
     },
     {
@@ -102,13 +111,13 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       options: [
         {
           key: "a",
-          text: "Cúi sát vào lư trầm hít sâu để xác định chính xác tỷ lệ pha trộn.",
+          text: "Đậy bớt nắp lư để giảm khói, rồi lại gần ngửi phần hơi còn lại nhằm nhận diện đúng mùi Dạ Lai Hương trước khi rút.",
           deathFactions: ALL,
           deathReason: "Ngộ độc khí trầm còn dư và trúng ám tiễn từ bóng tối.",
         },
         {
           key: "b",
-          text: "Dùng khăn ướt bịt mũi, chỉ quan sát vết bột từ khoảng cách an toàn rồi rút lui.",
+          text: "Không động vào lư; dùng khăn ướt che mũi, đứng ngoài luồng khói để quan sát vết bột và màu tro rồi rút lui.",
           points: 5,
         },
       ],
@@ -125,7 +134,7 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       options: [
         {
           key: "A",
-          text: "Tự nguyện nộp bí mật hoặc vật chứng riêng để chứng minh vô tội.",
+          text: "Trình toàn bộ vật chứng riêng và lời khai của mình để đối chiếu công khai, lấy sự minh bạch chứng minh rằng mình không che giấu.",
           points: 10,
           deathFactions: ["BLACK"],
           deathReason: "Tự dâng bằng chứng phạm tội lên Ngự Tiền nên bị ban chết ngay tại điện.",
@@ -133,8 +142,8 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
         {
           key: "B",
           text: isB
-            ? "Đổ dồn nghi vấn vào khung giờ 21h05 khi Thái Y Viện Phán một mình vào nội điện và vội vã kết luận Thái Hậu trúng phong."
-            : "Đổ dồn nghi vấn vào khung giờ 20h50 khi Ngự Tiền Thị Vệ rời vị trí gác.",
+            ? "Tạm giữ vật chứng riêng để đối chiếu sau, trước mắt buộc Thái Y Viện Phán giải thích vì sao một mình vào nội điện lúc 21h05 rồi kết luận trúng phong."
+            : "Tạm giữ vật chứng riêng để đối chiếu sau, trước mắt buộc Ngự Tiền Thị Vệ giải thích khoảng trống 20h50 khi rời vị trí gác.",
           points: 15,
         },
       ],
@@ -151,21 +160,21 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       options: [
         {
           key: "a",
-          text: "Đi một mình ra hành lang phía Đông để tiêu hủy đầu mối hoặc kiểm tra xem ai biết bí mật của mình.",
+          text: "Đến trước giờ hẹn, một mình ẩn ở đầu hành lang để nhận diện người đến, giữ nguyên mảnh giấy làm bằng chứng và không báo đội gác.",
           deathFactions: ["BLACK"],
           fallbackDelta: -10,
           deathReason: "Hành tung bất cẩn, bị mai phục giết chết giữa hành lang vắng.",
         },
         {
           key: "b",
-          text: "Giả vờ đồng ý hẹn gặp để dò xét cả hai phía, nhưng đến nơi lại đứng nấp nghe lén mà không báo ai.",
+          text: "Nhận lời hẹn nhưng chỉ đứng quan sát từ một lối rẽ gần đó, tự mình dò xem người hẹn thuộc phe nào trước khi quyết định gặp.",
           deathFactions: ["NEUTRAL"],
           fallbackDelta: -10,
           deathReason: "Thái độ ba phải, bị cả hai phe cho là nội gián và hạ sát tại chỗ.",
         },
         {
           key: "c",
-          text: "Xé mảnh giấy trước mặt lính canh (hoặc giao cho người trực gác) và ở yên tại chỗ.",
+          text: "Không đến hẹn; giao nguyên mảnh giấy cho lính trực, yêu cầu ghi lại giờ nhận và ở lại nơi có người canh.",
           points: 5,
         },
       ],
@@ -178,17 +187,26 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 90,
       title: "Giải mã cua ngoặt huyết thống",
       prompt:
-        "Dựa vào mảnh giấy đốt dở, bức huyết thư rách và hồ sơ Tô gia, mối quan hệ thực sự giữa Hoàng Thái Hậu, Tể Tướng và Thục Quý Phi là gì?",
+        "Đối chiếu mảnh giấy đốt dở, bức huyết thư rách và hồ sơ Tô gia, giả thuyết nào giải thích trọn vẹn nhất quan hệ giữa Hoàng Thái Hậu, Tể Tướng và Thục Quý Phi?",
       options: [
-        { key: "A", text: "Thục Quý Phi là tình nhân bí mật của Tể Tướng, cùng mưu sát Thái Hậu." },
+        {
+          key: "A",
+          text: "Thục Quý Phi là dưỡng nữ Tô gia và có quan hệ bí mật với Tể Tướng; huyết thư dùng chữ 'cốt nhục' để che giấu liên quan đến vụ phế lập, hai người cùng mưu sát Thái Hậu.",
+        },
         {
           key: "B",
-          text: "Thục Quý Phi là con ruột của Thái Hậu và Tể Tướng bị bỏ rơi năm xưa, được Tô gia nuôi lớn.",
+          text: "Thục Quý Phi là con ruột thất lạc của Thái Hậu và Tể Tướng; Tô gia nhận nuôi nàng từ sơ sinh, khớp với huyết thư và hồ sơ 22 năm trước.",
           points: 20,
           correct: true,
         },
-        { key: "C", text: "Tể Tướng muốn giết Thục Quý Phi để bịt đầu mối chuyện phế Thái Tử." },
-        { key: "D", text: "Cung Nữ Tổng Quản là mẹ ruột của Thục Quý Phi." },
+        {
+          key: "C",
+          text: "Thục Quý Phi là con ruột Tô gia; Tể Tướng dựng huyết thư để gắn nàng với Thái Hậu, che đậy âm mưu phế Thái Tử và chuẩn bị diệt khẩu.",
+        },
+        {
+          key: "D",
+          text: "Cung Nữ Tổng Quản là mẹ ruột Thục Quý Phi; bà giao con cho Tô gia theo lệnh Thái Hậu, còn chữ 'Tạ' trong huyết thư chỉ là tên người giữ hồ sơ.",
+        },
       ],
     },
     {
@@ -203,14 +221,14 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       options: [
         {
           key: "a",
-          text: "Tự mình cầm đèn lồng đi thẳng vào Tàng Thư Các lục lọi ngay lập tức vì sợ chậm trễ.",
+          text: "Mượn đèn của thái giám quen và đi lối chính có lính gác, trình lý do kiểm tra sổ rồi nhanh chóng đối chiếu trang bị xé.",
           deathFactions: ["WHITE"],
           fallbackDelta: -10,
           deathReason: "Lộ hành tung điều tra, bị thế lực đứng sau cho người diệt khẩu.",
         },
         {
           key: "b",
-          text: "Đi đường vòng không mang lửa, chỉ ghi nhớ ký hiệu quyển sổ rồi rời đi trước khi đổi gác.",
+          text: "Đi lối vòng không mang lửa theo lịch đổi gác, chỉ ghi ký hiệu quyển sổ và dấu trang bị xé rồi rời trước canh mới.",
           points: 5,
         },
       ],
@@ -228,14 +246,14 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       options: [
         {
           key: "A",
-          text: "Chỉ tố giác bằng chứng bề mặt (chén trà và lư trầm), giấu nhẹm chuyện tráo độc.",
+          text: "Tách cơ chế chén–trầm khỏi vụ tráo độc; chỉ trình vật chứng đã kiểm chứng, giữ riêng vỏ lọ để tránh vu khống khi chưa rõ thủ phạm.",
           points: 5,
           deathFactions: ["WHITE"],
           deathReason: "Bao che không khai thật, bị thế lực ngầm thủ tiêu vì mất giá trị lợi dụng.",
         },
         {
           key: "B",
-          text: "Khẳng định người bôi thuốc lên quai chén và kẻ tráo kịch độc Hàn Tinh Thảo là hai người khác nhau.",
+          text: "Ghép cơ chế chén–trầm với vụ tráo độc; đối chiếu quai chén và nguồn lọ để chứng minh người bôi thuốc không nhất thiết là kẻ tráo độc.",
           points: 15,
         },
       ],
@@ -252,21 +270,21 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       options: [
         {
           key: "a",
-          text: 'Nói nước đôi: "Ta không theo phe nào cả, các người tự giải quyết với nhau đi, ta sẽ giữ im lặng cho đôi bên."',
+          text: "Trấn tĩnh đối phương, hứa giữ kín phần đã biết và đề nghị hai bên cùng rời hành lang trước khi đội tuần tra đi tới.",
           deathFactions: ["NEUTRAL"],
           fallbackDelta: -10,
           deathReason: "Ba phải khi bị dồn vào chân tường, không bên nào tin tưởng để sống.",
         },
         {
           key: "b",
-          text: "Rút vũ khí/ám khí thủ sẵn hoặc lớn tiếng uy hiếp ngược lại để thị uy.",
+          text: "Lùi về phía có ánh đèn, giữ tay trên vũ khí và buộc người chặn đường nói rõ thân phận trước khi bàn điều kiện.",
           deathFactions: ["BLACK"],
           fallbackDelta: -10,
           deathReason: "Hành tung lộ liễu, bất cẩn, bị phản đòn chí mạng hoặc đồng bọn trừ khử.",
         },
         {
           key: "c",
-          text: "Ném chậu hoa tạo tiếng động lớn về phía đội tuần tra gần nhất để thu hút sự chú ý và thoát thân.",
+          text: "Lùi về phía đội tuần tra, làm đổ chậu hoa để tạo tiếng động rồi trình hồ sơ ngay khi có người tới.",
           points: 5,
         },
       ],
@@ -281,10 +299,26 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       prompt:
         "Ai là kẻ đã tính kế tráo kịch độc Hàn Tinh Thảo để mượn tay con gái ruột giết chính Hoàng Thái Hậu?",
       options: [
-        { key: "A", text: "Thái Y Viện Phán.", points: isB ? 20 : 0, correct: isB },
-        { key: "B", text: "Cung Nữ Tổng Quản." },
-        { key: "C", text: "Ngự Tiền Thị Vệ.", points: isB ? 0 : 20, correct: !isB },
-        { key: "D", text: "Tể Tướng Quốc Công." },
+        {
+          key: "A",
+          text: "Thái Y Viện Phán — dấu vết dược phẩm, khả năng tiếp cận hộp phấn và lộ trình của lọ độc đều có thể quy về người này.",
+          points: isB ? 20 : 0,
+          correct: isB,
+        },
+        {
+          key: "B",
+          text: "Cung Nữ Tổng Quản — việc tráo chén, khả năng tiếp cận lễ vật và những khoảng trống trong lịch trực tạo thành đường hạ độc.",
+        },
+        {
+          key: "C",
+          text: "Ngự Tiền Thị Vệ — dấu vết tại bụi trúc, thời điểm rời vị trí gác và chữ ký kiểm tra hộp phấn tạo thành đường hạ độc.",
+          points: isB ? 0 : 20,
+          correct: !isB,
+        },
+        {
+          key: "D",
+          text: "Tể Tướng Quốc Công — lư trầm an thần, mật thư phế lập và bí mật huyết thống tạo thành động cơ cùng điều kiện hạ độc.",
+        },
       ],
     },
     {
@@ -299,14 +333,14 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       options: [
         {
           key: "a",
-          text: "Đứng ngay giữa sân điện hô hoán đã tìm ra chân tướng và giữ nguyên vị trí chờ người tới tiếp ứng.",
+          text: "Giao hồ sơ cho lính gác trước cửa điện, đứng tại nơi có đèn để chờ đội tiếp ứng, tránh rời đi khi chưa bàn giao xong.",
           deathFactions: ["WHITE"],
           fallbackDelta: -10,
           deathReason: "Lộ hành tung ngay ngưỡng cửa chiến thắng, bị diệt khẩu trước khi trao hồ sơ.",
         },
         {
           key: "b",
-          text: "Quay lại phòng riêng thu dọn đồ đạc cá nhân rồi mới rời cung.",
+          text: "Trở về phòng qua hành lang chính, chỉ lấy túi đồ đã chuẩn bị rồi rời cung ngay, không mở thêm vật chứng nào khác.",
           deathFactions: ["BLACK", "NEUTRAL"],
           fallbackDelta: -10,
           deathReasons: {
@@ -316,7 +350,7 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
         },
         {
           key: "c",
-          text: "Giữ kín kết quả suy luận trong hệ thống, lặng lẽ rút vào bóng tối và rời khỏi Điện Trường Lạc ngay lập tức.",
+          text: "Niêm kín kết quả, rời ngay bằng lối vòng đã khảo sát và chỉ mở hồ sơ khi đã tới nơi có người bảo vệ.",
           points: 5,
         },
       ],

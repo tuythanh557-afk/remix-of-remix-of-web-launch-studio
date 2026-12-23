@@ -1,5 +1,7 @@
 # Lộ trình
 
+- [x] Viết lại 29 lựa chọn theo hướng nửa nửa, mơ hồ và khó đoán hơn; 85 kiểm thử đạt, giữ đường thắng của cả sáu OC; ván thử điện thoại thắng 85/100, không tràn ngang hoặc lỗi trang.
+
 - [x] Rà soát web ngày 20/12: 82 kiểm thử đạt; chơi thắng/thua, tải lại và Bảng Vàng đúng; không tràn ngang tại 360/820/1280px; nhạc và ảnh bìa hoạt động trên Lovable và Vercel.
 - [x] Sửa lỗi mất mạng khi mở lại lượt: giữ nguyên mã lượt, hiện nút thử lại; xác minh mạng hồi phục tiếp tục đúng lượt đang chơi. Cảnh báo thuộc tính do trình chỉnh sửa chèn vào thẻ html không tái hiện trên hai trang công khai; không che cảnh báo toàn ứng dụng.
 - [ ] Triển khai bản sửa tiếp tục lượt lên Vercel; chờ chủ dự án triển khai lại hoặc quyền triển khai Vercel.
