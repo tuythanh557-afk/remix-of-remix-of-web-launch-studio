@@ -1,5 +1,7 @@
 # Lộ trình
 
+- [x] Nâng độ khó cả 10 câu bằng đối chiếu nhiều dấu vết và giới hạn chứng cứ; thêm bốn lựa chọn nhiễu, giữ luật điểm/thời gian. 100 kiểm thử đạt, sáu OC giữ đường thắng; ván thử máy tính/điện thoại thắng 100/100, không tràn ngang hoặc lỗi trang; đã xóa đúng lượt thử.
+
 - [x] Viết lại 29 lựa chọn theo hướng nửa nửa, mơ hồ và khó đoán hơn; 85 kiểm thử đạt, giữ đường thắng của cả sáu OC; ván thử điện thoại thắng 85/100, không tràn ngang hoặc lỗi trang.
 
 - [x] Rà soát web ngày 20/12: 82 kiểm thử đạt; chơi thắng/thua, tải lại và Bảng Vàng đúng; không tràn ngang tại 360/820/1280px; nhạc và ảnh bìa hoạt động trên Lovable và Vercel.

@@ -77,7 +77,7 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 90,
       title: "Xác định cơ chế trúng độc",
       prompt:
-        "Khi ngân châm thử trà không đổi màu nhưng Thái Hậu vẫn trúng độc chết, giả thuyết nào khớp nhất với vết tích trên chén, vết thương và lư trầm?",
+        "Một dấu vết có thể giải thích cái chết nhưng chưa giải thích được cách độc vào cơ thể. Hãy đối chiếu biên bản Ngỗ tác, chén ngọc và lư trầm: chuỗi nguyên nhân nào không cần giả định thêm một lần đầu độc ngoài hồ sơ?",
       options: [
         {
           key: "A",
@@ -97,6 +97,10 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
           key: "D",
           text: "Ấm trà bị tráo sau khi nhập điện; bột không tan được thêm vào để giả cơ chế ngấm qua da, còn lư trầm nhằm xóa mùi thuốc.",
         },
+        {
+          key: "E",
+          text: "Bột trên quai chén theo tay dính vào miệng; vết xước hình thành lúc buông chén, còn hương trầm làm liều độc đã nuốt phát tác.",
+        },
       ],
     },
     {
@@ -107,18 +111,24 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 15,
       title: "Kiểm tra hiện trường ban đêm",
       prompt:
-        "Khi tiến lại gần bàn ngọc để soi kỹ vết sứt trên quai chén, mùi Dạ Lai Hương còn sót lại xộc lên khiến đầu óc choáng váng. Bạn làm gì?",
+        "Bạn choáng khi tới gần bàn ngọc. Từ cửa vẫn nhìn được quai chén; khói đang dạt về bàn, còn trong điện có tiếng động chưa rõ nguồn. Trong một lượt quan sát ngắn, bạn chọn cách nào để vừa ghi nhận dấu vết vừa hạn chế tiếp xúc?",
       options: [
         {
           key: "a",
-          text: "Đậy bớt nắp lư để giảm khói, rồi lại gần ngửi phần hơi còn lại nhằm nhận diện đúng mùi Dạ Lai Hương trước khi rút.",
+          text: "Che mũi bằng khăn ướt, tới bên bàn đậy bớt nắp lư rồi nhìn sát quai chén; giảm nguồn khói trước khi ghi nhận dấu vết.",
           deathFactions: ALL,
           deathReason: "Ngộ độc khí trầm còn dư và trúng ám tiễn từ bóng tối.",
         },
         {
           key: "b",
-          text: "Không động vào lư; dùng khăn ướt che mũi, đứng ngoài luồng khói để quan sát vết bột và màu tro rồi rút lui.",
+          text: "Che mũi bằng khăn ướt, giữ vị trí ngoài luồng khói và nhìn quai chén từ cửa; ghi nhận dấu vết trước khi rời khỏi điện.",
           points: 5,
+        },
+        {
+          key: "c",
+          text: "Che mũi bằng khăn ướt, chuyển chén ra sát cửa rồi kiểm tra dưới ánh đèn; rút ngắn thời gian phải đứng trong điện.",
+          deathFactions: ALL,
+          deathReason: "Trúng độc khi tiếp xúc trực tiếp với vật chứng chưa được cách ly.",
         },
       ],
     },
@@ -130,7 +140,7 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 90,
       title: "Vòng vây thẩm vấn",
       prompt:
-        "Hoàng Thượng ra lệnh khám xét mọi người có mặt từ 19h30 đến 21h05. Hệ thống khóa mọi lựa chọn im lặng. Bạn bắt buộc phải chọn:",
+        "Hoàng Thượng ra lệnh khám xét những người có mặt từ 19h30 đến 21h05. Một lời khai đúng thời gian chưa chắc chứng minh được ai đã chạm vào thuốc. Giữa việc công khai ngay và yêu cầu đối chiếu trước, mật lệnh buộc bạn chọn một cách trình bày:",
       options: [
         {
           key: "A",
@@ -156,25 +166,25 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 15,
       title: "Phản ứng trong phòng chờ cách ly",
       prompt:
-        "Sau buổi thẩm vấn, một tiểu thái giám lạ mặt lén đưa cho bạn mảnh giấy không tên hẹn ra hành lang phía Đông. Bạn xử lý ra sao?",
+        "Một tiểu thái giám lạ đưa giấy không tên hẹn bạn ra hành lang Đông, nói người hẹn có thể bổ sung lời khai. Giấy không có dấu xác nhận; nơi hẹn nằm ngoài tầm nhìn của lính trực. Bạn ưu tiên cách nào để giữ khả năng kiểm chứng mà không tự tạo một khoảng trống hành tung?",
       options: [
         {
           key: "a",
-          text: "Đến trước giờ hẹn, một mình ẩn ở đầu hành lang để nhận diện người đến, giữ nguyên mảnh giấy làm bằng chứng và không báo đội gác.",
+          text: "Giữ nguyên giấy, đến sớm và đứng gần đầu hành lang để ghi nhận người tới; chỉ báo lính trực sau khi xác định được người hẹn.",
           deathFactions: ["BLACK"],
           fallbackDelta: -10,
           deathReason: "Hành tung bất cẩn, bị mai phục giết chết giữa hành lang vắng.",
         },
         {
           key: "b",
-          text: "Nhận lời hẹn nhưng chỉ đứng quan sát từ một lối rẽ gần đó, tự mình dò xem người hẹn thuộc phe nào trước khi quyết định gặp.",
+          text: "Giữ nguyên giấy, nhờ tiểu thái giám báo mình sẽ tới rồi quan sát từ lối rẽ; chỉ bước ra khi nhận ra người có thể làm chứng.",
           deathFactions: ["NEUTRAL"],
           fallbackDelta: -10,
           deathReason: "Thái độ ba phải, bị cả hai phe cho là nội gián và hạ sát tại chỗ.",
         },
         {
           key: "c",
-          text: "Không đến hẹn; giao nguyên mảnh giấy cho lính trực, yêu cầu ghi lại giờ nhận và ở lại nơi có người canh.",
+          text: "Giữ nguyên giấy, giao lính trực ghi giờ nhận và đề nghị đưa người hẹn tới; ở lại phòng chờ để việc tiếp xúc có người chứng kiến.",
           points: 5,
         },
       ],
@@ -187,7 +197,7 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 90,
       title: "Giải mã cua ngoặt huyết thống",
       prompt:
-        "Đối chiếu mảnh giấy đốt dở, bức huyết thư rách và hồ sơ Tô gia, giả thuyết nào giải thích trọn vẹn nhất quan hệ giữa Hoàng Thái Hậu, Tể Tướng và Thục Quý Phi?",
+        "Huyết thư bị mất phần cuối; hồ sơ hộ tịch cũng mất trang ghi cha mẹ. Đối chiếu chữ còn lại, thời điểm nhận nuôi và dấu nhận dạng, quan hệ nào có nhiều chứng cứ độc lập nhất? Không dùng chuyện phế lập để tự lấp phần bị xé.",
       options: [
         {
           key: "A",
@@ -195,7 +205,7 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
         },
         {
           key: "B",
-          text: "Thục Quý Phi là con ruột thất lạc của Thái Hậu và Tể Tướng; Tô gia nhận nuôi nàng từ sơ sinh, khớp với huyết thư và hồ sơ 22 năm trước.",
+          text: "Thục Quý Phi là con của Thái Hậu và Tể Tướng, được Tô gia nhận nuôi; chữ còn lại nói về cha mẹ, còn mốc nhận nuôi và vết bớt nối với nàng.",
           points: 20,
           correct: true,
         },
@@ -207,6 +217,10 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
           key: "D",
           text: "Cung Nữ Tổng Quản là mẹ ruột Thục Quý Phi; bà giao con cho Tô gia theo lệnh Thái Hậu, còn chữ 'Tạ' trong huyết thư chỉ là tên người giữ hồ sơ.",
         },
+        {
+          key: "E",
+          text: "Thục Quý Phi là con của Thái Hậu và một người thuộc Tạ gia, chưa thể gọi tên cha; Tể Tướng chỉ thay người thân thu xếp việc nhận nuôi tại Tô gia.",
+        },
       ],
     },
     {
@@ -217,19 +231,26 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 15,
       title: "Đột nhập Tàng Thư Các kiểm chứng",
       prompt:
-        "Để xác nhận trang hồ sơ 22 năm trước bị xé, bạn cần vào Tàng Thư Các ban đêm. Bạn chọn cách nào?",
+        "Bạn đã có bản chép hộ tịch, chỉ cần kiểm tra dấu xé và ký hiệu quyển gốc. Lịch đổi gác cho thấy lối vòng có thể đi rồi về trong canh này; xin đèn ở lối chính sẽ phải ghi tên và mục đích vào sổ đang do người chưa được xác minh giữ. Bạn chọn cách kiểm chứng nào?",
       options: [
         {
           key: "a",
-          text: "Mượn đèn của thái giám quen và đi lối chính có lính gác, trình lý do kiểm tra sổ rồi nhanh chóng đối chiếu trang bị xé.",
+          text: "Xin đèn và ghi tên ở lối chính, dùng thủ tục làm chứng cho việc kiểm tra; chép ký hiệu và dấu xé rồi trả sổ trước khi đổi gác.",
           deathFactions: ["WHITE"],
           fallbackDelta: -10,
           deathReason: "Lộ hành tung điều tra, bị thế lực đứng sau cho người diệt khẩu.",
         },
         {
           key: "b",
-          text: "Đi lối vòng không mang lửa theo lịch đổi gác, chỉ ghi ký hiệu quyển sổ và dấu trang bị xé rồi rời trước canh mới.",
+          text: "Theo lịch đổi gác đi lối vòng không mang lửa, chỉ kiểm tra ký hiệu và dấu xé; giữ nguyên quyển gốc rồi rời trước khi đổi gác.",
           points: 5,
+        },
+        {
+          key: "c",
+          text: "Xin người giữ sổ mang quyển gốc tới phòng chờ, dùng người giao nhận làm chứng; ghi rõ trang cần kiểm tra để tránh lấy nhầm sổ.",
+          deathFactions: ["WHITE"],
+          fallbackDelta: -10,
+          deathReason: "Lộ mục tiêu kiểm chứng cho người chưa được xác minh, bị thủ tiêu trước khi nhận hồ sơ.",
         },
       ],
     },
@@ -241,8 +262,8 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 90,
       title: "Ngã rẽ sinh tử",
       prompt: isB
-        ? "Vỏ lọ sứ chứa Hàn Tinh Thảo đã được tìm thấy tại ngăn tủ dược phòng Thái Y Viện kèm mảnh vải áo choàng ở bụi trúc. Đồng hồ sắp hết, bạn buộc phải chọn:"
-        : "Vỏ lọ sứ chứa Hàn Tinh Thảo đã được tìm thấy tại bụi trúc hậu viện. Đồng hồ đếm ngược sắp hết, bạn buộc phải chọn:",
+        ? "Vỏ lọ được tìm thấy trong dược phòng; mảnh vải ở bụi trúc lại ghi dấu một lượt đi qua lúc 20h50. Hãy đối chiếu thêm sổ lễ vật 20h20: nơi tìm thấy vật chứng và thời điểm tráo thuốc có nhất thiết là một? Mật lệnh buộc bạn chọn phạm vi kết luận:"
+        : "Vỏ lọ được tìm thấy tại bụi trúc lúc 20h50, nhưng hộp phấn đã qua trạm kiểm tra lúc 20h20. Hãy đối chiếu thêm sổ lễ vật: nơi bỏ lọ và thời điểm tráo thuốc có nhất thiết là một? Mật lệnh buộc bạn chọn phạm vi kết luận:",
       options: [
         {
           key: "A",
@@ -266,25 +287,25 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: rulesVersion >= 2 ? 15 : 5,
       title: "Lời đe dọa lúc nửa đêm",
       prompt:
-        `Khi hồ sơ sắp đóng, một bóng người chặn đường bạn ở khúc quanh tối, ép bạn chọn thái độ ngay trong ${rulesVersion >= 2 ? 15 : 5} giây:`,
+        `Một người không xưng tên chặn lối ở khúc quanh tối. Đội tuần tra đang ở đoạn hành lang phía sau; đối phương đứng giữa bạn và vùng có đèn phía trước. Bạn có ${rulesVersion >= 2 ? 15 : 5} giây để chọn cách tạo người chứng kiến mà không phải tiến qua đối phương:`,
       options: [
         {
           key: "a",
-          text: "Trấn tĩnh đối phương, hứa giữ kín phần đã biết và đề nghị hai bên cùng rời hành lang trước khi đội tuần tra đi tới.",
+          text: "Lùi một bước, hạ giọng hứa tạm giữ kín hồ sơ và đề nghị cùng đợi đội tuần tra; dùng thỏa thuận để tránh xung đột trước mắt.",
           deathFactions: ["NEUTRAL"],
           fallbackDelta: -10,
           deathReason: "Ba phải khi bị dồn vào chân tường, không bên nào tin tưởng để sống.",
         },
         {
           key: "b",
-          text: "Lùi về phía có ánh đèn, giữ tay trên vũ khí và buộc người chặn đường nói rõ thân phận trước khi bàn điều kiện.",
+          text: "Giữ tay trên vũ khí, vòng qua đối phương tới vùng có đèn và yêu cầu xưng tên; dùng ánh sáng để kiểm chứng trước khi bàn điều kiện.",
           deathFactions: ["BLACK"],
           fallbackDelta: -10,
           deathReason: "Hành tung lộ liễu, bất cẩn, bị phản đòn chí mạng hoặc đồng bọn trừ khử.",
         },
         {
           key: "c",
-          text: "Lùi về phía đội tuần tra, làm đổ chậu hoa để tạo tiếng động rồi trình hồ sơ ngay khi có người tới.",
+          text: "Lùi về phía đội tuần tra, làm đổ chậu hoa cạnh mình để báo động và giữ hồ sơ kín; chỉ trình khi người tuần tra đã tới chứng kiến.",
           points: 5,
         },
       ],
@@ -297,7 +318,7 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 90,
       title: "Chốt giải mã trùm cuối",
       prompt:
-        "Ai là kẻ đã tính kế tráo kịch độc Hàn Tinh Thảo để mượn tay con gái ruột giết chính Hoàng Thái Hậu?",
+        "Người làm chén bị sứt, người bôi phấn và người tạo điều kiện cho độc phát tác có thể khác nhau. Ai có chuỗi chứng cứ nối nguồn thuốc, cơ hội tiếp xúc trước 20h30 và dấu vết sau đó, đủ để quy trách nhiệm tráo kịch độc — thay vì chỉ có động cơ hoặc xuất hiện tại hiện trường?",
       options: [
         {
           key: "A",
@@ -329,18 +350,18 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
       timer: 15,
       title: "Thoát thân trước giờ Tý",
       prompt:
-        "Bạn đã nắm được toàn bộ điểm giải mã và chuẩn bị rời khỏi khu vực điều tra. Bạn chọn cách kết thúc nào?",
+        "Kết luận đã niêm kín nhưng chưa có xác nhận đội tiếp ứng tới cửa điện. Lối vòng bạn khảo sát vẫn thông tới nơi có người bảo vệ; quay về phòng phải qua đoạn hành lang không có người chứng kiến. Bạn chọn cách bàn giao nào để không đánh đổi an toàn lấy một thủ tục chưa được xác minh?",
       options: [
         {
           key: "a",
-          text: "Giao hồ sơ cho lính gác trước cửa điện, đứng tại nơi có đèn để chờ đội tiếp ứng, tránh rời đi khi chưa bàn giao xong.",
+          text: "Tới cửa điện trình hồ sơ và đứng dưới đèn chờ đội tiếp ứng; giữ quy trình bàn giao công khai dù chưa xác nhận được người nhận.",
           deathFactions: ["WHITE"],
           fallbackDelta: -10,
           deathReason: "Lộ hành tung ngay ngưỡng cửa chiến thắng, bị diệt khẩu trước khi trao hồ sơ.",
         },
         {
           key: "b",
-          text: "Trở về phòng qua hành lang chính, chỉ lấy túi đồ đã chuẩn bị rồi rời cung ngay, không mở thêm vật chứng nào khác.",
+          text: "Về phòng lấy bản sao và túi đồ rồi rời cung theo hành lang chính; giữ một bộ hồ sơ dự phòng dù phải đi qua đoạn không có nhân chứng.",
           deathFactions: ["BLACK", "NEUTRAL"],
           fallbackDelta: -10,
           deathReasons: {
@@ -350,7 +371,7 @@ export function buildQuestions(seed: Seed, rulesVersion = 1): Question[] {
         },
         {
           key: "c",
-          text: "Niêm kín kết quả, rời ngay bằng lối vòng đã khảo sát và chỉ mở hồ sơ khi đã tới nơi có người bảo vệ.",
+          text: "Mang hồ sơ niêm kín theo lối vòng đã khảo sát tới nơi có người bảo vệ; xác nhận người nhận tại đó rồi mới mở hồ sơ để bàn giao.",
           points: 5,
         },
       ],
