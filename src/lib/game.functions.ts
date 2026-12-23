@@ -34,7 +34,7 @@ export const answerQuestion = createServerFn({ method: "POST" })
     sessionRef
       .extend({
         questionId: z.string().max(4),
-        optionIndex: z.number().int().min(0).max(3).nullable(),
+        optionIndex: z.number().int().min(0).max(4).nullable(),
       })
       .parse(d),
   )
